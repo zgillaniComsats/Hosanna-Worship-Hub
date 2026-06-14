@@ -5,6 +5,8 @@ import event1 from "@/assets/event-1.jpg";
 import event2 from "@/assets/event-2.jpg";
 import event3 from "@/assets/event-3.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
+import type { EventId } from "@/lib/i18n";
+import { usePageSeo, useTranslations } from "@/lib/i18n";
 
 export const Route = createFileRoute("/eventos")({
   head: () => ({
@@ -18,56 +20,31 @@ export const Route = createFileRoute("/eventos")({
   component: Eventos,
 });
 
-const events = [
-  {
-    img: event2,
-    date: "08 — 10 NOV",
-    title: "Retiro de Avivamiento «Encuentro»",
-    time: "Viernes 6:00 PM — Domingo 2:00 PM",
-    place: "Centro de Retiros El Refugio",
-    desc: "Tres días para apartarnos, orar, restaurar y escuchar la voz de Dios en un entorno natural y reverente. Cupos limitados.",
-  },
-  {
-    img: event3,
-    date: "23 NOV",
-    title: "Jornada de Servicio Comunitario",
-    time: "Sábado · 9:00 AM",
-    place: "Plaza central — Col. Las Palmas",
-    desc: "Llevaremos despensas, atención médica y oración a las familias de nuestra colonia. Inscripción abierta para voluntarios.",
-  },
-  {
-    img: event1,
-    date: "24 DIC",
-    title: "Servicio de Nochebuena «Luz en la Oscuridad»",
-    time: "Miércoles · 7:00 PM",
-    place: "Templo principal",
-    desc: "Un servicio especial con música, lectura de las Escrituras y la tradicional ceremonia de velas. Invita a tu familia.",
-  },
-  {
-    img: gallery1,
-    date: "31 DIC",
-    title: "Noche de Adoración de Fin de Año",
-    time: "Domingo · 9:00 PM",
-    place: "Templo principal",
-    desc: "Recibamos juntos el nuevo año en alabanza, oración y gratitud por la fidelidad de Dios.",
-  },
-];
+const eventImages: Record<EventId, string> = {
+  retreat: event2,
+  communityDay: event3,
+  christmas: event1,
+  newYear: gallery1,
+};
 
 function Eventos() {
+  const t = useTranslations();
+  usePageSeo("eventos");
+
   return (
     <>
       <PageHero
-        eyebrow="Próximos Eventos"
-        title="Vive la fe en comunidad"
-        description="Servicios especiales, retiros, jornadas de servicio y encuentros para toda la familia."
+        eyebrow={t.eventos.heroEyebrow}
+        title={t.eventos.heroTitle}
+        description={t.eventos.heroDescription}
       />
 
       <section className="py-20 md:py-28">
         <div className="container-editorial space-y-10">
-          {events.map((e) => (
-            <article key={e.title} className="grid gap-8 md:grid-cols-12 border-b border-border pb-10 last:border-b-0">
+          {t.eventos.items.map((e) => (
+            <article key={e.id} className="grid gap-8 md:grid-cols-12 border-b border-border pb-10 last:border-b-0">
               <div className="md:col-span-5">
-                <img src={e.img} alt={e.title} width={1200} height={800} loading="lazy"
+                <img src={eventImages[e.id]} alt={e.title} width={1200} height={800} loading="lazy"
                   className="aspect-[4/3] w-full object-cover rounded-sm" />
               </div>
               <div className="md:col-span-7 md:pl-4 flex flex-col justify-center">
@@ -79,8 +56,10 @@ function Eventos() {
                 </div>
                 <p className="mt-5 text-muted-foreground leading-relaxed max-w-xl">{e.desc}</p>
                 <div className="mt-6 flex gap-3">
-                  <a href="#" className="btn-primary text-xs">Más información</a>
-                  <a href="#" className="btn-outline text-xs text-primary"><Calendar size={14} /> Agregar al calendario</a>
+                  <a href="#" className="btn-primary text-xs">{t.common.links.learnMore}</a>
+                  <a href="#" className="btn-outline text-xs text-primary">
+                    <Calendar size={14} /> {t.common.links.addToCalendar}
+                  </a>
                 </div>
               </div>
             </article>

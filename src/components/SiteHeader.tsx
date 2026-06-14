@@ -2,18 +2,22 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Cross } from "./Cross";
-
-const links = [
-  { to: "/", label: "Inicio" },
-  { to: "/nosotros", label: "Nosotros" },
-  { to: "/ministerios", label: "Ministerios" },
-  { to: "/eventos", label: "Eventos" },
-  { to: "/galeria", label: "Galería" },
-  { to: "/contacto", label: "Contacto" },
-] as const;
+import { LanguageToggle } from "./LanguageToggle";
+import { useTranslations } from "@/lib/i18n";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const t = useTranslations();
+
+  const links = [
+    { to: "/", label: t.common.nav.home },
+    { to: "/nosotros", label: t.common.nav.about },
+    { to: "/ministerios", label: t.common.nav.ministries },
+    { to: "/eventos", label: t.common.nav.events },
+    { to: "/galeria", label: t.common.nav.gallery },
+    { to: "/contacto", label: t.common.nav.contact },
+  ] as const;
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md">
       <div className="container-editorial flex h-20 items-center justify-between">
@@ -22,8 +26,10 @@ export function SiteHeader() {
             <Cross size={18} strokeWidth={1.6} />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="font-display text-lg tracking-tight text-ink">Hosanna</span>
-            <span className="text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground">Centro de Adoración</span>
+            <span className="font-display text-lg tracking-tight text-ink">{t.brand.nameShort}</span>
+            <span className="text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground">
+              {t.brand.subtitle}
+            </span>
           </span>
         </Link>
 
@@ -42,12 +48,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <LanguageToggle />
           <Link to="/contacto" className="hidden md:inline-flex btn-primary">
-            Visítanos
+            {t.common.cta.visitUs}
           </Link>
           <button
             type="button"
-            aria-label="Abrir menú"
+            aria-label={t.common.cta.openMenu}
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-border"
           >
@@ -71,9 +78,12 @@ export function SiteHeader() {
                 {l.label}
               </Link>
             ))}
-            <Link to="/contacto" onClick={() => setOpen(false)} className="mt-3 btn-primary self-start">
-              Visítanos
-            </Link>
+            <div className="mt-3 flex items-center gap-3">
+              <LanguageToggle />
+              <Link to="/contacto" onClick={() => setOpen(false)} className="btn-primary">
+                {t.common.cta.visitUs}
+              </Link>
+            </div>
           </nav>
         </div>
       )}

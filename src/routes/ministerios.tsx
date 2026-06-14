@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
-import { ministries } from "@/lib/ministries";
 import { ArrowRight } from "lucide-react";
+import { ministryIcons, usePageSeo, useTranslations } from "@/lib/i18n";
 
 export const Route = createFileRoute("/ministerios")({
   head: () => ({
@@ -16,18 +16,21 @@ export const Route = createFileRoute("/ministerios")({
 });
 
 function Ministerios() {
+  const t = useTranslations();
+  usePageSeo("ministerios");
+
   return (
     <>
       <PageHero
-        eyebrow="Ministerios"
-        title="Sirve donde tu corazón se enciende"
-        description="Cada ministerio es una invitación a usar tus dones para Dios y para los demás. Encuentra el tuyo."
+        eyebrow={t.ministerios.heroEyebrow}
+        title={t.ministerios.heroTitle}
+        description={t.ministerios.heroDescription}
       />
 
       <section className="py-20 md:py-28">
         <div className="container-editorial space-y-px bg-border border border-border">
-          {ministries.map((m, idx) => {
-            const Icon = m.icon;
+          {t.ministerios.items.map((m, idx) => {
+            const Icon = ministryIcons[m.id];
             const reverse = idx % 2 === 1;
             return (
               <article key={m.num} className="bg-background">
@@ -45,7 +48,7 @@ function Ministerios() {
                     <p className="mt-2 italic text-primary font-display text-lg">{m.short}</p>
                     <p className="mt-5 text-muted-foreground leading-relaxed max-w-2xl">{m.long}</p>
                     <Link to="/contacto" className="mt-6 inline-flex items-center gap-2 text-sm text-primary border-b border-primary pb-1">
-                      Quiero participar <ArrowRight size={14} />
+                      {t.common.links.wantToJoin} <ArrowRight size={14} />
                     </Link>
                   </div>
                 </div>

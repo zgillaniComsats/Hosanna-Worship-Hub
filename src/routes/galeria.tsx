@@ -10,6 +10,8 @@ import e3 from "@/assets/event-3.jpg";
 import p1 from "@/assets/purpose-1.jpg";
 import p2 from "@/assets/purpose-2.jpg";
 import hero from "@/assets/hero-worship.jpg";
+import type { GalleryPhotoId } from "@/lib/i18n";
+import { usePageSeo, useTranslations } from "@/lib/i18n";
 
 export const Route = createFileRoute("/galeria")({
   head: () => ({
@@ -23,34 +25,37 @@ export const Route = createFileRoute("/galeria")({
   component: Galeria,
 });
 
-const photos = [
-  { src: hero, alt: "Adoración", span: "md:col-span-2 md:row-span-2" },
-  { src: g1, alt: "Alabanza" },
-  { src: g2, alt: "Bautismo" },
-  { src: g3, alt: "Niños" },
-  { src: e2, alt: "Retiro de jóvenes", span: "md:col-span-2" },
-  { src: p2, alt: "Comunidad" },
-  { src: e1, alt: "Nochebuena" },
-  { src: g4, alt: "Jóvenes en oración", span: "md:col-span-2" },
-  { src: p1, alt: "Santuario" },
-  { src: e3, alt: "Servicio comunitario" },
-];
+const galleryImages: Record<GalleryPhotoId, string> = {
+  worship: hero,
+  praise: g1,
+  baptism: g2,
+  children: g3,
+  youthRetreat: e2,
+  community: p2,
+  christmas: e1,
+  youthPrayer: g4,
+  sanctuary: p1,
+  communityService: e3,
+};
 
 function Galeria() {
+  const t = useTranslations();
+  usePageSeo("galeria");
+
   return (
     <>
       <PageHero
-        eyebrow="Galería"
-        title="Momentos que cuentan nuestra historia"
-        description="Servicios, bautismos, jornadas de servicio y vida juvenil — capturados con gratitud."
+        eyebrow={t.galeria.heroEyebrow}
+        title={t.galeria.heroTitle}
+        description={t.galeria.heroDescription}
       />
 
       <section className="py-20 md:py-28">
         <div className="container-editorial">
           <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] md:auto-rows-[260px] gap-4">
-            {photos.map((p, i) => (
-              <figure key={i} className={`overflow-hidden rounded-sm bg-cream ${p.span ?? ""}`}>
-                <img src={p.src} alt={p.alt} loading="lazy"
+            {t.galeria.photos.map((p) => (
+              <figure key={p.id} className={`overflow-hidden rounded-sm bg-cream ${p.span ?? ""}`}>
+                <img src={galleryImages[p.id]} alt={t.galeria.alts[p.id]} loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
               </figure>
             ))}

@@ -9,7 +9,7 @@ type Props = {
 
 export function PageHero({ eyebrow, title, description }: Props) {
   return (
-    <section className="border-b border-border bg-cream">
+    <section className="border-b border-border bg-primary/5">
       <div className="container-editorial pt-24 pb-20 md:pt-32 md:pb-28 text-center">
         <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary/8 text-primary">
           <Cross size={20} strokeWidth={1.4} />

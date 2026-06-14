@@ -40,10 +40,18 @@
 
 :root {
   --radius: 0.5rem;
-
+  --background: oklch(0.985 0.012 250);   /* very light blue tint instead of cream */
+  --cream:      oklch(0.96 0.025 250);    /* soft blue-cream */
+  --primary:    oklch(0.34 0.18 260);     /* deeper royal blue */
+  --sky:        oklch(0.62 0.21 250);     /* brighter sky blue accent */
+  --ring:       oklch(0.34 0.18 260);     /* match primary */
+  --border:     oklch(0.88 0.03 250);     /* bluish border */
+  --muted:      oklch(0.95 0.02 250);
+  --accent:     oklch(0.90 0.06 250);     /* blue accent instead of gold-ish */
+  
   /* Brand palette */
-  --background: oklch(0.992 0.004 95);      /* off-white #FBFAF7 */
-  --cream: oklch(0.975 0.012 90);            /* warmer cream */
+  /* --background: oklch(0.992 0.004 95);      off-white #FBFAF7 */
+  /* --cream: oklch(0.975 0.012 90);            warmer cream */
   --foreground: oklch(0.22 0.02 260);        /* charcoal */
   --ink: oklch(0.18 0.025 265);              /* deep ink */
 
@@ -118,7 +126,7 @@
 
 @utility glow-cross {
   filter: drop-shadow(0 0 24px color-mix(in oklab, var(--color-sky) 45%, transparent))
-          drop-shadow(0 0 60px color-mix(in oklab, var(--color-gold) 18%, transparent));
+          drop-shadow(0 0 60px color-mix(in oklab, var(--color-sky) 18%, transparent));
 }
 
 @utility btn-primary {
